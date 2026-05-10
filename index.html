@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="description" content="Carreleur 34 - Abdelaziz EL HADDAD, artisan carreleur dans l'Hérault avec plus de 30 ans d'expérience. Pose de carrelage, faïence, chape. Devis gratuit.">
+<title>Carreleur 34 — Abdelaziz EL HADDAD | Artisan Carreleur dans l'Hérault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0B;
+  --surface:#141416;
+  --surface-2:#1B1B1E;
+  --primary:#C89B7B;
+  --primary-hover:#DCC1B0;
+  --text-main:#F5F5F5;
+  --text-muted:#A1A1AA;
+  --border:#27272A;
+}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--bg);
+  color:var(--text-main);
+  font-family:'Outfit',system-ui,sans-serif;
+  font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-feature-settings:"ss01","cv11";
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit;margin:0}
+ul{list-style:none;margin:0;padding:0}
+::selection{background-color:var(--primary);color:var(--bg)}
+.font-serif{font-family:'Cormorant Garamond',Georgia,serif;font-feature-settings:"liga","dlig"}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border)}
+::-webkit-scrollbar-thumb:hover{background:var(--primary)}
+
+/* grain */
+.grain::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");opacity:.06;pointer-events:none;mix-blend-mode:overlay;z-index:1}
+
+/* reveal */
+@keyframes revealUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0}
+.reveal.in-view{animation:revealUp .9s cubic-bezier(.22,1,.36,1) forwards}
+
+/* tile pattern */
+.tile-pattern{
+  background-image:
+    linear-gradient(rgba(200,155,123,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(200,155,123,.06) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+
+/* marquee */
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-track{animation:marquee 40s linear infinite;display:flex;width:max-content}
+
+/* buttons */
+.btn-primary{background-color:var(--primary);color:var(--bg);transition:background-color .25s ease}
+.btn-primary:hover{background-color:var(--primary-hover)}
+.btn-ghost{border:1px solid var(--primary);color:var(--primary);transition:background-color .25s ease,color .25s ease}
+.btn-ghost:hover{background-color:rgba(200,155,123,.1)}
+
+/* card */
+.card-shell{
+  background-color:var(--surface);
+  border:1px solid rgba(255,255,255,.05);
+  transition:border-color .3s ease,transform .3s ease,background-color .3s ease;
+}
+.card-shell:hover{border-color:rgba(200,155,123,.4);transform:translateY(-2px)}
+
+/* city pill */
+.city-pill{
+  font-size:.75rem;letter-spacing:.025em;color:#d4d4d8;
+  border:1px solid rgba(255,255,255,.1);
+  padding:.3rem .75rem;
+  display:inline-block;
+  transition:border-color .3s,color .3s;
+  cursor:default;
+}
+.city-pill:hover{border-color:rgba(200,155,123,.5);color:var(--primary)}
+
+/* container */
+.max-w-1400{max-width:1400px;margin-left:auto;margin-right:auto}
+.px-section{padding-left:1.5rem;padding-right:1.5rem}
+
+/* ── HEADER ── */
+#site-header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  transition:all .5s;
+  padding:1.25rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+#site-header.scrolled{
+  background:rgba(10,10,11,.85);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.logo-mark{
+  display:grid;place-items:center;
+  width:2.5rem;height:2.5rem;
+  border:1px solid var(--primary);
+  color:var(--primary);
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.125rem;letter-spacing:.1em;
+  flex-shrink:0;
+}
+.logo-texts{display:flex;flex-direction:column;line-height:1}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:1.125rem;color:#fff;letter-spacing:.025em}
+.logo-sub{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#71717a;margin-top:.25rem}
+.main-nav{display:none;align-items:center;gap:2.5rem}
+.main-nav a{
+  font-size:.875rem;letter-spacing:.025em;color:#d4d4d8;
+  transition:color .3s;
+}
+.main-nav a:hover{color:var(--primary)}
+.cta-call{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.65rem 1.25rem;
+  font-size:.875rem;font-weight:500;letter-spacing:.025em;
+}
+.sm-hidden-inline{display:none}
+.sm-show-inline{display:inline}
+
+/* ── HERO ── */
+#hero{
+  position:relative;isolation:isolate;
+  min-height:100svh;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;z-index:-10}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.05)}
+.hero-overlay-lr{position:absolute;inset:0;background:linear-gradient(to right,#0A0A0B,rgba(10,10,11,.85) 50%,rgba(10,10,11,.3))}
+.hero-overlay-tb{position:absolute;inset:0;background:linear-gradient(to top,#0A0A0B,transparent 45%,rgba(10,10,11,.4))}
+.hero-tile{position:absolute;inset:0;z-index:-10}
+.hero-content{
+  position:relative;z-index:1;
+  width:100%;
+  padding:10rem 1.5rem 5rem;
+}
+.hero-eyebrow{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem}
+.line-accent{display:block;width:2.5rem;height:1px;background:var(--primary)}
+.eyebrow-text{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--primary);font-weight:500}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  color:#fff;
+  font-size:3rem;
+  line-height:.95;
+  letter-spacing:-.01em;
+  max-width:64rem;
+  margin-bottom:0;
+}
+.hero-title em{font-style:italic;color:var(--primary)}
+.hero-sub{margin-top:2.5rem;max-width:36rem;font-size:1.125rem;color:#d4d4d8;line-height:1.625}
+.hero-actions{margin-top:3rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem}
+.hero-btn-primary{
+  display:inline-flex;align-items:center;gap:.75rem;
+  padding:1.25rem 2rem;font-weight:500;letter-spacing:.025em;
+}
+.hero-btn-ghost{
+  display:inline-flex;align-items:center;gap:.75rem;
+  padding:1.25rem 2rem;letter-spacing:.025em;
+}
+.hero-stats{margin-top:5rem;display:grid;grid-template-columns:repeat(2,auto);gap:1.5rem 2rem}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;color:#fff;line-height:1}
+.stat-num.accent{color:var(--primary)}
+.stat-label{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:#a1a1aa;margin-top:.5rem}
+.hero-zone{
+  position:absolute;right:1.5rem;bottom:2.5rem;
+  display:none;align-items:center;gap:.5rem;
+  font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#71717a;
+}
+
+/* ── ABOUT ── */
+#about{padding:7rem 0;position:relative}
+.about-grid{display:grid;grid-template-columns:1fr;gap:3rem;align-items:center}
+.about-text{order:2}
+.about-image{order:1;position:relative}
+.about-img-wrap{position:relative;aspect-ratio:3/4;overflow:hidden}
+.about-img-wrap img{width:100%;height:100%;object-fit:cover;filter:grayscale(15%);transition:filter .7s}
+.about-img-wrap:hover img{filter:grayscale(0)}
+.about-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,#0A0A0B,transparent 50%)}
+.years-badge{
+  position:absolute;bottom:-1.5rem;left:-1.5rem;
+  display:none;flex-direction:column;
+  background:#0A0A0B;border:1px solid rgba(200,155,123,.4);
+  padding:1.25rem 1.5rem;
+}
+.years-badge .num{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--primary);line-height:1}
+.years-badge .lbl{margin-top:.25rem;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:#d4d4d8}
+.section-eyebrow{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem}
+.section-tag{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--primary)}
+.about-title{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;color:#fff;
+  font-size:2.25rem;line-height:1.05;letter-spacing:-.01em;
+}
+.about-title em{font-style:italic;color:var(--primary)}
+.about-body{margin-top:2.5rem;display:grid;grid-template-columns:1fr;gap:1.5rem;max-width:42rem;color:#d4d4d8;line-height:1.625;font-size:.95rem}
+.pillars{margin-top:3.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.pillar{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem}
+.pillar-num{font-family:'Cormorant Garamond',serif;font-size:1.875rem;color:var(--primary)}
+.pillar-title{margin-top:.75rem;color:#fff;font-size:1.125rem}
+.pillar-body{margin-top:.25rem;font-size:.875rem;color:#a1a1aa;line-height:1.625}
+
+/* ── SERVICES ── */
+#services{padding:7rem 0;position:relative}
+.svc-header{display:flex;flex-direction:column;gap:2rem;margin-bottom:4rem}
+.svc-title{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;color:#fff;
+  font-size:2.25rem;line-height:1.05;letter-spacing:-.01em;max-width:48rem;
+}
+.svc-title em{font-style:italic;color:var(--primary)}
+.svc-desc{color:#71717a;max-width:28rem;line-height:1.625;font-size:.875rem}
+.svc-grid{display:grid;grid-template-columns:1fr;gap:1px;background:rgba(255,255,255,.05)}
+.svc-card{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.svc-card-inner{position:relative;padding:2rem 2.25rem;height:100%;display:flex;flex-direction:column}
+.svc-card.featured{min-height:420px}
+.svc-card.featured .svc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4;transition:opacity .7s}
+.svc-card.featured:hover .svc-bg{opacity:.55}
+.svc-card.featured .svc-overlay1{position:absolute;inset:0;background:linear-gradient(to top right,#141416,rgba(20,20,22,.8),rgba(20,20,22,.3))}
+.svc-card.featured .svc-overlay2{position:absolute;inset:0;background:linear-gradient(to top,#141416,transparent)}
+.svc-icon{margin-bottom:auto;padding-bottom:0}
+.svc-tag{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#71717a;margin-bottom:.75rem}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;letter-spacing:-.01em}
+.svc-body{margin-top:1rem;color:#a1a1aa;line-height:1.625;max-width:28rem;font-size:.875rem}
+.svc-notice{
+  margin-top:3rem;
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.5rem;
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.02);
+}
+.notice-title{font-size:.875rem;letter-spacing:.025em;color:#fff}
+.notice-body{font-size:.875rem;color:#a1a1aa;margin-top:.25rem;line-height:1.625}
+
+/* ── ZONE ── */
+#zone{padding:7rem 0;position:relative}
+.zone-title{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;color:#fff;
+  font-size:2.25rem;line-height:1.05;letter-spacing:-.01em;max-width:56rem;
+}
+.zone-title em{font-style:italic;color:var(--primary)}
+.zone-grid{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:1px;background:rgba(255,255,255,.05)}
+.zone-card{padding:2rem 2.25rem}
+.zone-card-tag{margin-top:1.5rem;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#71717a}
+.zone-card-title{font-family:'Cormorant Garamond',serif;margin-top:.5rem;font-size:1.5rem;color:#fff}
+.zone-card-body{margin-top:.75rem;color:#a1a1aa;line-height:1.625;max-width:36rem;font-size:.875rem}
+.cities{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.hours-list{margin-top:1.5rem;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.hour-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.75rem 0;font-size:.875rem;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.hour-row:last-child{border-bottom:none}
+.hour-day{color:#d4d4d8}
+.hour-open{color:var(--primary);letter-spacing:.025em}
+.hour-off{color:#71717a}
+.zone-extra-title{font-family:'Cormorant Garamond',serif;margin-top:1.5rem;font-size:1.5rem;color:#fff}
+.zone-extra-body{margin-top:.75rem;color:#a1a1aa;font-size:.875rem;line-height:1.625}
+
+/* ── CONTACT ── */
+#contact{padding:7rem 0;position:relative;overflow:hidden}
+.contact-bg{position:absolute;inset:0;z-index:-10}
+.contact-bg img{width:100%;height:100%;object-fit:cover;opacity:.3}
+.contact-bg-overlay{position:absolute;inset:0;background:linear-gradient(to bottom right,#0A0A0B,rgba(10,10,11,.95),#141416)}
+.contact-eyebrow-tag{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--primary)}
+.contact-title{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;color:#fff;
+  font-size:2.5rem;line-height:1;letter-spacing:-.02em;
+  max-width:64rem;
+  margin:1.5rem 0 4rem;
+}
+.contact-title em{font-style:italic;color:var(--primary)}
+.contact-line{
+  display:flex;flex-direction:column;gap:2rem;
+  border-top:1px solid rgba(255,255,255,.1);
+  padding-top:2.5rem;
+  transition:border-color .5s;
+  cursor:pointer;
+  justify-content:space-between;
+}
+.contact-line:hover{border-color:rgba(200,155,123,.5)}
+.contact-line:hover .cl-val{color:var(--primary)}
+.contact-line:hover .cl-cta{color:var(--primary)}
+.cl-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#71717a}
+.cl-val{
+  font-family:'Cormorant Garamond',serif;
+  color:#fff;margin-top:.75rem;
+  letter-spacing:-.02em;line-height:1;
+  transition:color .5s;
+  font-size:clamp(2rem,6vw,4.5rem);
+}
+.cl-email{font-size:clamp(1.2rem,3vw,2.5rem);word-break:break-all}
+.cl-cta{display:flex;align-items:center;gap:.75rem;font-size:.875rem;color:#71717a;transition:color .5s}
+.contact-zone-row{
+  display:flex;flex-direction:column;gap:1.5rem;
+  border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);
+  padding:2rem 0;margin-top:2.5rem;justify-content:space-between;
+}
+.cz-lbl{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#71717a}
+.cz-val{font-family:'Cormorant Garamond',serif;font-size:1.875rem;color:#fff;margin-top:.75rem;letter-spacing:-.02em}
+.cz-meta{display:flex;align-items:center;gap:.75rem;font-size:.875rem;color:#71717a}
+.contact-note{margin-top:2.5rem;font-size:.875rem;color:#71717a;max-width:42rem;line-height:1.75}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid rgba(255,255,255,.1);
+  background:#0A0A0B;
+  padding:3rem 1.5rem;
+  display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:1.5rem;
+}
+.footer-links{display:flex;flex-wrap:wrap;gap:.5rem 2rem}
+.footer-links a{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#71717a;transition:color .3s}
+.footer-links a:hover{color:var(--primary)}
+.footer-copy{font-size:.72rem;color:#3f3f46;letter-spacing:.06em}
+
+/* ── RESPONSIVE ── */
+@media(min-width:640px){
+  .sm-show{display:inline!important}
+  .sm-hide{display:none!important}
+  .hero-stats{grid-template-columns:repeat(4,auto)!important;gap:2.5rem!important}
+  .hero-title{font-size:3.75rem}
+  .about-body{grid-template-columns:1fr 1fr}
+}
+@media(min-width:768px){
+  #site-header{padding:1.25rem 2.5rem}
+  .main-nav{display:flex}
+  .hero-content{padding:10rem 2.5rem 5rem}
+  .hero-zone{display:flex}
+  .px-section{padding-left:2.5rem;padding-right:2.5rem}
+  footer{padding:3rem 2.5rem}
+  .contact-line{flex-direction:row;align-items:flex-end}
+  .contact-zone-row{flex-direction:row;align-items:center}
+}
+@media(min-width:1024px){
+  #site-header{padding:1.25rem 4rem}
+  .hero-content{padding:14rem 4rem 7rem}
+  .hero-title{font-size:5.5rem}
+  .px-section{padding-left:4rem;padding-right:4rem}
+  .about-grid{grid-template-columns:7fr 5fr;gap:5rem}
+  .about-text{order:1}
+  .about-image{order:2}
+  .years-badge{display:flex}
+  .about-title{font-size:3.75rem}
+  .svc-header{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .svc-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .svc-card-1{grid-column:span 4;grid-row:span 2}
+  .svc-card-2{grid-column:span 2}
+  .svc-card-3{grid-column:span 2}
+  .svc-card-4{grid-column:span 6}
+  .svc-title{font-size:3.75rem}
+  .zone-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .zone-cities{grid-column:span 7}
+  .zone-hours{grid-column:span 5}
+  .zone-card1{grid-column:span 4}
+  .zone-card2{grid-column:span 4}
+  .zone-card3{grid-column:span 4}
+  .zone-title{font-size:3.75rem}
+  .contact-title{font-size:clamp(2.5rem,6vw,5.5rem)}
+  footer{padding:3rem 4rem}
+  .hero-zone{right:4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+  <a href="#top" style="display:flex;align-items:center;gap:.75rem">
+    <span class="logo-mark">C34</span>
+    <span class="logo-texts" style="display:none" id="logo-texts">
+      <span class="logo-name">Carreleur 34</span>
+      <span class="logo-sub">Artisan · Hérault</span>
+    </span>
+  </a>
+  <nav class="main-nav" id="main-nav">
+    <a href="#about">Le Maître</a>
+    <a href="#services">Savoir-Faire</a>
+    <a href="#zone">Zone &amp; Horaires</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="tel:+33767206569" class="btn-primary cta-call">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span id="header-phone-full">07 67 20 65 69</span>
+    <span id="header-phone-short" style="display:none">Appeler</span>
+  </a>
+</header>
+
+<!-- HERO -->
+<section id="top">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1656147173067-2022b4ab3cc6?crop=entropy&cs=srgb&fm=jpg&q=85&w=2400" alt="Carrelage haut de gamme posé par un artisan dans l'Hérault">
+    <div class="hero-overlay-lr"></div>
+    <div class="hero-overlay-tb"></div>
+  </div>
+  <div class="hero-tile tile-pattern" style="position:absolute;inset:0;z-index:-10;opacity:.5"></div>
+
+  <div class="hero-content max-w-1400">
+    <div class="hero-eyebrow">
+      <span class="line-accent"></span>
+      <span class="eyebrow-text">Maître Carreleur · Hérault 34</span>
+    </div>
+
+    <h1 class="hero-title">
+      Le carrelage,<br>
+      <em>un art</em> de la précision<br>
+      depuis 30 ans.
+    </h1>
+
+    <p class="hero-sub">
+      Je suis Abdelaziz EL HADDAD — artisan carreleur dans l'Hérault. Pose de carrelage, faïence et chape, exécutées avec la rigueur et la propreté d'un travail bien fait.
+    </p>
+
+    <div class="hero-actions">
+      <a href="tel:+33767206569" class="btn-primary hero-btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span style="font-size:1rem">07 67 20 65 69</span>
+        <span id="hero-devis" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;opacity:.7">· Devis gratuit</span>
+      </a>
+      <a href="#services" class="btn-ghost hero-btn-ghost">
+        Découvrir le savoir-faire
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num font-serif">30+</div>
+        <div class="stat-label">Ans d'expérience</div>
+      </div>
+      <div>
+        <div class="stat-num font-serif">100%</div>
+        <div class="stat-label">Travail propre</div>
+      </div>
+      <div>
+        <div class="stat-num font-serif">6/7</div>
+        <div class="stat-label">Jours disponibles</div>
+      </div>
+      <div>
+        <div class="stat-num accent font-serif">0€</div>
+        <div class="stat-label">Devis gratuit</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-zone" id="hero-zone">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+    Toute l'Hérault · 34
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+  <div class="max-w-1400 px-section">
+    <div class="about-grid">
+
+      <div class="about-text">
+        <div class="section-eyebrow">
+          <span class="line-accent"></span>
+          <span class="section-tag">Le Maître</span>
+        </div>
+        <h2 class="about-title">
+          Je suis Abdelaziz <em>EL HADDAD</em>,<br>
+          et voilà trente ans que je perfectionne le même geste.
+        </h2>
+        <div class="about-body">
+          <p>Depuis plus de trente ans, je pose le carrelage comme on signe une œuvre : avec exigence, méthode et un œil irréprochable pour la finition.</p>
+          <p>Sérieux, ponctuel, propre. C'est l'engagement que je prends avec chacun de mes clients dans l'Hérault, du chantier le plus simple au plus exigeant.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-num font-serif">01</div>
+            <div class="pillar-title">Sérieux</div>
+            <div class="pillar-body">Ma parole donnée, ma parole tenue. Toujours.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num font-serif">02</div>
+            <div class="pillar-title">Travail propre</div>
+            <div class="pillar-body">Je rends le chantier net, sans la moindre trace.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num font-serif">03</div>
+            <div class="pillar-title">Rapide &amp; précis</div>
+            <div class="pillar-body">L'efficacité d'un métier que j'exerce depuis trente ans.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-image">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600" alt="Détail d'une pose de carrelage haut de gamme réalisée par Carreleur 34">
+          <div class="about-img-overlay"></div>
+        </div>
+        <div class="years-badge">
+          <span class="num font-serif">30</span>
+          <span class="lbl">Années de métier</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="reveal">
+  <div class="max-w-1400 px-section">
+    <div class="svc-header">
+      <div>
+        <div class="section-eyebrow">
+          <span class="line-accent"></span>
+          <span class="section-tag">Savoir-Faire</span>
+        </div>
+        <h2 class="svc-title font-serif">Quatre métiers, <em>une seule</em> exigence.</h2>
+      </div>
+      <p class="svc-desc">Chaque chantier mérite la même rigueur, du diagnostic jusqu'au dernier coup d'éponge. Voici les domaines dans lesquels j'interviens.</p>
+    </div>
+
+    <div class="svc-grid">
+      <!-- Carrelage -->
+      <div class="card-shell svc-card featured svc-card-1">
+        <img class="svc-bg" src="https://images.unsplash.com/photo-1656147173067-2022b4ab3cc6?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600" alt="">
+        <div class="svc-overlay1"></div>
+        <div class="svc-overlay2"></div>
+        <div class="svc-card-inner">
+          <div class="svc-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+          </div>
+          <div style="margin-top:auto">
+            <div class="svc-tag">Intérieur · Extérieur</div>
+            <h3 class="svc-name font-serif">Pose de Carrelage</h3>
+            <p class="svc-body">Sols, terrasses, pièces de vie. Grand format, mosaïque, imitation pierre — j'ajuste chaque pose au millimètre.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Faïence -->
+      <div class="card-shell svc-card svc-card-2">
+        <div class="svc-card-inner">
+          <div class="svc-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
+          </div>
+          <div style="margin-top:auto">
+            <div class="svc-tag">Murs · Pièces d'eau</div>
+            <h3 class="svc-name font-serif">Faïence</h3>
+            <p class="svc-body">Cuisines, salles de bains, crédences. Joints réguliers, alignements parfaits, finition irréprochable — c'est ma signature.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chape -->
+      <div class="card-shell svc-card svc-card-3">
+        <div class="svc-card-inner">
+          <div class="svc-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg>
+          </div>
+          <div style="margin-top:auto">
+            <div class="svc-tag">Préparation de sol</div>
+            <h3 class="svc-name font-serif">Chape</h3>
+            <p class="svc-body">Je réalise la chape traditionnelle ou liquide pour préparer un sol parfaitement plan, prêt à recevoir votre carrelage.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Devis -->
+      <div class="card-shell svc-card svc-card-4">
+        <div class="svc-card-inner">
+          <div class="svc-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></svg>
+          </div>
+          <div style="margin-top:auto">
+            <div class="svc-tag">Sans engagement</div>
+            <h3 class="svc-name font-serif">Devis gratuit</h3>
+            <p class="svc-body">J'établis pour chacun de mes clients un devis clair, détaillé et sans engagement, après visite et étude du chantier.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notice -->
+    <div class="svc-notice">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:.125rem"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      <div>
+        <div class="notice-title">À noter — je ne réalise pas de rénovation complète.</div>
+        <div class="notice-body">Mon métier est et reste celui du carrelage : pose, faïence et chape, faits avec maîtrise.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONE -->
+<section id="zone" class="reveal">
+  <div class="max-w-1400 px-section">
+    <div class="section-eyebrow">
+      <span class="line-accent"></span>
+      <span class="section-tag">Zone d'intervention &amp; Disponibilités</span>
+    </div>
+    <h2 class="zone-title font-serif">Je suis au service de <em>toute l'Hérault</em>, six jours sur sept.</h2>
+
+    <div class="zone-grid">
+      <!-- Villes -->
+      <div class="card-shell zone-card zone-cities">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="zone-card-tag">Hérault · Département 34</div>
+        <h3 class="zone-card-title font-serif">J'interviens dans toute l'Hérault</h3>
+        <p class="zone-card-body">De Montpellier à Béziers, de la côte aux terres viticoles, je me déplace partout dans le 34 pour vous offrir le même niveau d'exigence.</p>
+        <div class="cities">
+          <span class="city-pill">Montpellier</span><span class="city-pill">Béziers</span><span class="city-pill">Sète</span><span class="city-pill">Lunel</span><span class="city-pill">Agde</span><span class="city-pill">Frontignan</span><span class="city-pill">Lattes</span><span class="city-pill">Mauguio</span><span class="city-pill">Pézenas</span><span class="city-pill">Castelnau-le-Lez</span><span class="city-pill">Clermont-l'Hérault</span><span class="city-pill">Saint-Jean-de-Védas</span><span class="city-pill">Lodève</span><span class="city-pill">Bédarieux</span><span class="city-pill">Mèze</span><span class="city-pill">Vendargues</span>
+        </div>
+      </div>
+
+      <!-- Horaires -->
+      <div class="card-shell zone-card zone-hours">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div class="zone-card-tag">Horaires</div>
+        <h3 class="zone-card-title font-serif">Je suis disponible 6 jours sur 7</h3>
+        <ul class="hours-list">
+          <li class="hour-row"><span class="hour-day">Lundi</span><span class="hour-open">Disponible</span></li>
+          <li class="hour-row"><span class="hour-day">Mardi</span><span class="hour-open">Disponible</span></li>
+          <li class="hour-row"><span class="hour-day">Mercredi</span><span class="hour-open">Disponible</span></li>
+          <li class="hour-row"><span class="hour-day">Jeudi</span><span class="hour-open">Disponible</span></li>
+          <li class="hour-row"><span class="hour-day">Vendredi</span><span class="hour-off">Repos</span></li>
+          <li class="hour-row"><span class="hour-day">Samedi</span><span class="hour-open">Disponible</span></li>
+          <li class="hour-row"><span class="hour-day">Dimanche</span><span class="hour-open">Disponible</span></li>
+        </ul>
+      </div>
+
+      <!-- Devis gratuit -->
+      <div class="card-shell zone-card zone-card1">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="M7 12h5"/><path d="M15 9.4a4 4 0 1 0 0 5.2"/></svg>
+        <h3 class="zone-extra-title font-serif">Devis gratuit</h3>
+        <p class="zone-extra-body">Un devis détaillé, clair et sans engagement, établi pour chaque client après étude du chantier.</p>
+      </div>
+
+      <!-- Travail garanti -->
+      <div class="card-shell zone-card zone-card2">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <h3 class="zone-extra-title font-serif">Travail garanti</h3>
+        <p class="zone-extra-body">Trente ans de réputation construisent une confiance. Chaque pose est tenue à un standard intransigeant.</p>
+      </div>
+
+      <!-- Réponse rapide -->
+      <div class="card-shell zone-card zone-card3">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <h3 class="zone-extra-title font-serif">Réponse rapide</h3>
+        <p class="zone-extra-body">Un appel suffit. Pour aller plus vite, privilégiez le téléphone — Abdelaziz vous répond directement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+  <div class="contact-bg">
+    <img src="https://images.unsplash.com/photo-1697497624148-0bbdc0345524?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600" alt="" aria-hidden="true">
+    <div class="contact-bg-overlay"></div>
+  </div>
+  <div class="max-w-1400 px-section" style="position:relative;z-index:1;padding-top:7rem;padding-bottom:7rem">
+    <div class="section-eyebrow">
+      <span class="line-accent"></span>
+      <span class="contact-eyebrow-tag">Contact direct</span>
+    </div>
+    <h2 class="contact-title font-serif">
+      Un projet de carrelage<br>
+      <em>dans l'Hérault ?</em><br>
+      Décrochez le téléphone.
+    </h2>
+
+    <!-- Téléphone -->
+    <a href="tel:+33767206569" class="contact-line" id="cl-phone">
+      <div>
+        <div class="cl-label">Téléphone — à privilégier</div>
+        <div class="cl-val font-serif">07 67 20 65 69</div>
+      </div>
+      <div class="cl-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Appeler maintenant
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </div>
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:abdelazizelhaddad345@gmail.com" class="contact-line" id="cl-email" style="margin-top:2.5rem">
+      <div>
+        <div class="cl-label">Email</div>
+        <div class="cl-val cl-email font-serif">abdelazizelhaddad345@gmail.com</div>
+      </div>
+      <div class="cl-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        Écrire un message
+      </div>
+    </a>
+
+    <!-- Zone -->
+    <div class="contact-zone-row">
+      <div>
+        <div class="cz-lbl">Zone d'intervention</div>
+        <div class="cz-val font-serif">Toute l'Hérault — 34</div>
+      </div>
+      <div class="cz-meta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        Devis gratuit · Réponse rapide
+      </div>
+    </div>
+
+    <p class="contact-note">Pour une réponse immédiate et personnalisée, privilégiez le téléphone. Je décroche moi-même et étudie chaque demande de devis avec sérieux.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex;align-items:center;gap:.875rem">
+    <span class="logo-mark">C34</span>
+    <div style="display:flex;flex-direction:column;line-height:1.3">
+      <span style="font-family:'Cormorant Garamond',serif;color:#fff;font-size:1.125rem">Carreleur 34</span>
+      <span style="font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#71717a;margin-top:.25rem">Abdelaziz EL HADDAD · Artisan dans l'Hérault</span>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="tel:+33767206569">07 67 20 65 69</a>
+    <a href="mailto:abdelazizelhaddad345@gmail.com">abdelazizelhaddad345@gmail.com</a>
+    <span style="font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#71717a">Hérault — 34</span>
+  </div>
+  <div class="footer-copy">© 2026 Carreleur 34 — Tous droits réservés</div>
+</footer>
+
+<script>
+// Header scroll
+var hdr = document.getElementById('site-header');
+window.addEventListener('scroll', function(){
+  hdr.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive:true});
+
+// Responsive logo text show
+var logoTexts = document.getElementById('logo-texts');
+function checkLogoText(){
+  logoTexts.style.display = window.innerWidth >= 640 ? 'flex' : 'none';
+}
+checkLogoText();
+window.addEventListener('resize', checkLogoText);
+
+// Header phone text
+var hpf = document.getElementById('header-phone-full');
+var hps = document.getElementById('header-phone-short');
+var hd = document.getElementById('hero-devis');
+function checkPhone(){
+  var w = window.innerWidth;
+  if(hpf) hpf.style.display = w >= 640 ? 'inline' : 'none';
+  if(hps) hps.style.display = w >= 640 ? 'none' : 'inline';
+  if(hd) hd.style.display = w >= 640 ? 'inline' : 'none';
+}
+checkPhone();
+window.addEventListener('resize', checkPhone);
+
+// Scroll reveal
+var reveals = document.querySelectorAll('.reveal');
+var obs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in-view'); obs.unobserve(e.target); }
+  });
+}, {threshold:0.1, rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(function(el){ obs.observe(el); });
+</script>
+</body>
+</html>
